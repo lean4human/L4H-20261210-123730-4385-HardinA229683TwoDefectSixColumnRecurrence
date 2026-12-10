@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the following $n\\times 6$ arrays with entries in $\\{0,1,2\\}$.",
+      "id": "array-domain",
+      "lean_fragment": "noncomputable def Hardin229683.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin n × Fin 6 → Fin 3 =>\n    Hardin229683.defects (List.ofFn fun i j => f (i, j)) = 2 ∧\n      Hardin229683.canonical f).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bonds are exactly the two diagonals of every in-bounds $2\\times 2$ block.",
+      "id": "diagonal-bonds",
+      "lean_fragment": "def Hardin229683.between : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.filter fun e =>\n    e.2.val = e.1.val + 1 ∨ e.1.val = e.2.val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bond is a defect when its two endpoints have the same colour.",
+      "id": "defect-predicate",
+      "lean_fragment": "def Hardin229683.bondCount (r s : Fin 6 → Fin 3) : ℕ :=\n  (Hardin229683.between.filter fun e => r e.1 = s e.2).card\n\n/-- Count monochromatic bonds across successive pairs of rows. -/\ndef Hardin229683.tailDefects : (Fin 6 → Fin 3) → List (Fin 6 → Fin 3) → ℕ\n  | _, [] => 0\n  | r, s :: rows => Hardin229683.bondCount r s + Hardin229683.tailDefects s rows\n\ndef Hardin229683.defects : List (Fin 6 → Fin 3) → ℕ\n  | [] => 0\n  | r :: rows => Hardin229683.tailDefects r rows",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count arrays with exactly two defective bonds, in which every colour smaller than the colour of a cell already appears at an earlier cell in row-major order.",
+      "id": "exact-budget-and-canonical",
+      "lean_fragment": "def Hardin229683.canonical {n : ℕ} (f : Fin n × Fin 6 → Fin 3) : Prop :=\n  let rowMajor : LinearOrder (Fin n × Fin 6) :=\n    LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective\n  ∀ p (colour : Fin 3), colour < f p →\n    ∃ q, @LT.lt _ rowMajor.toLT q p ∧ f q = colour\n\nnoncomputable def Hardin229683.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin n × Fin 6 → Fin 3 =>\n    Hardin229683.defects (List.ofFn fun i j => f (i, j)) = 2 ∧\n      Hardin229683.canonical f).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rows and columns are numbered from zero, with free boundaries. Row-major order is increasing order of $6i+j$ for the cell $(i,j)$.",
+      "id": "free-boundaries-and-rank",
+      "lean_fragment": "def Hardin229683.canonical {n : ℕ} (f : Fin n × Fin 6 → Fin 3) : Prop :=\n  let rowMajor : LinearOrder (Fin n × Fin 6) :=\n    LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective\n  ∀ p (colour : Fin 3), colour < f p →\n    ∃ q, @LT.lt _ rowMajor.toLT q p ∧ f q = colour",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the recurrence recorded empirically in OEIS A229683 for every integer $n\\ge 21$.",
+      "id": "indices-from-21",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (Hardin229683.count (t + 21) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n) &= 75a(n-1) - 2010a(n-2) + 19486a(n-3) \\\\\n&\\quad {}+ 60075a(n-4) - 2206575a(n-5) + 7404210a(n-6) \\\\\n&\\quad {}+ 70536825a(n-7) - 435322350a(n-8) - 601275555a(n-9) \\\\\n&\\quad {}+ 8082823950a(n-10) - 6257717775a(n-11) - 54520532190a(n-12) \\\\\n&\\quad {}+ 92909172825a(n-13) + 132368667075a(n-14) - 366499782594a(n-15) \\\\\n&\\quad {}+ 470715894135a(n-17) - 282429536481a(n-18)\n\\end{aligned}\n$$\n\nThe coefficient at lag $16$ is zero.",
+      "id": "signed-order-18-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (Hardin229683.count (t + 21) : ℤ) =\n      75 * Hardin229683.count (t + 20)\n      - 2010 * Hardin229683.count (t + 19)\n      + 19486 * Hardin229683.count (t + 18)\n      + 60075 * Hardin229683.count (t + 17)\n      - 2206575 * Hardin229683.count (t + 16)\n      + 7404210 * Hardin229683.count (t + 15)\n      + 70536825 * Hardin229683.count (t + 14)\n      - 435322350 * Hardin229683.count (t + 13)\n      - 601275555 * Hardin229683.count (t + 12)\n      + 8082823950 * Hardin229683.count (t + 11)\n      - 6257717775 * Hardin229683.count (t + 10)\n      - 54520532190 * Hardin229683.count (t + 9)\n      + 92909172825 * Hardin229683.count (t + 8)\n      + 132368667075 * Hardin229683.count (t + 7)\n      - 366499782594 * Hardin229683.count (t + 6)\n      + 470715894135 * Hardin229683.count (t + 4)\n      - 282429536481 * Hardin229683.count (t + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The counts are interpreted as integers in the recurrence.",
+      "id": "integer-count-coercion",
+      "lean_fragment": "    (Hardin229683.count (t + 21) : ℤ) =\n      75 * Hardin229683.count (t + 20)\n      - 2010 * Hardin229683.count (t + 19)\n      + 19486 * Hardin229683.count (t + 18)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d749503f4ede6bcc95c06a29d9a80ac4c509b3a8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives the literal finite-array count and its signed recurrence at every index from 21. The Lean solution candidate cites HardinA229683Strip.result.",
+      "credit": "R. H. Hardin is credited in the OEIS entry dated 27 September 2013, which labels the formula empirical. The pinned TrureTuring declaration supplies the later proof.",
+      "motivation": "The recurrence computes the sequence of six-column canonical two-defect counts from earlier counts at fixed lags.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the following $n\\times 6$ arrays with entries in $\\{0,1,2\\}$. The bonds are exactly the two diagonals of every in-bounds $2\\times 2$ block. A bond is a defect when its two endpoints have the same colour. Count arrays with exactly two defective bonds, in which every colour smaller than the colour of a cell already appears at an earlier cell in row-major order.\n\nProve the recurrence recorded empirically in OEIS A229683 for every integer $n\\ge 21$.\n\n$$\n\\begin{aligned}\na(n) &= 75a(n-1) - 2010a(n-2) + 19486a(n-3) \\\\\n&\\quad {}+ 60075a(n-4) - 2206575a(n-5) + 7404210a(n-6) \\\\\n&\\quad {}+ 70536825a(n-7) - 435322350a(n-8) - 601275555a(n-9) \\\\\n&\\quad {}+ 8082823950a(n-10) - 6257717775a(n-11) - 54520532190a(n-12) \\\\\n&\\quad {}+ 92909172825a(n-13) + 132368667075a(n-14) - 366499782594a(n-15) \\\\\n&\\quad {}+ 470715894135a(n-17) - 282429536481a(n-18)\n\\end{aligned}\n$$\n\nThe coefficient at lag $16$ is zero.",
+      "title": "Hardin’s OEIS A229683 recurrence for six-column two-defect three-colourings"
+    },
+    "zh": {
+      "contribution": "冻结目标定义有限数组的原始计数，并保留所有自 21 起的指标及整数运算。拟提交的 Lean 解答引用 HardinA229683Strip.result。",
+      "credit": "OEIS A229683 条目署名 R. H. Hardin，署期为 2013 年 9 月 27 日，递推式标为经验公式。后续证明见固定版本的 TrureTuring 声明。",
+      "motivation": "递推式可从固定滞后的已知项计算六列规范染色的双缺陷计数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为下述 $n\\times 6$ 数组的个数，数组元素取自 $\\{0,1,2\\}$。每个完全位于数组内的 $2\\times 2$ 小方块的两条对角线各为一条边。若一条边的两端同色，就称它为缺陷边。只计数恰有两条缺陷边的数组，并要求逐行从左到右读取时，比任一格颜色编号小的每种颜色均已在此前出现。\n\n证明 OEIS A229683 中以经验公式提出的下述递推式对每个整数 $n\\ge 21$ 都成立。\n\n$$\n\\begin{aligned}\na(n) &= 75a(n-1) - 2010a(n-2) + 19486a(n-3) \\\\\n&\\quad {}+ 60075a(n-4) - 2206575a(n-5) + 7404210a(n-6) \\\\\n&\\quad {}+ 70536825a(n-7) - 435322350a(n-8) - 601275555a(n-9) \\\\\n&\\quad {}+ 8082823950a(n-10) - 6257717775a(n-11) - 54520532190a(n-12) \\\\\n&\\quad {}+ 92909172825a(n-13) + 132368667075a(n-14) - 366499782594a(n-15) \\\\\n&\\quad {}+ 470715894135a(n-17) - 282429536481a(n-18)\n\\end{aligned}\n$$\n\n第 $16$ 个滞后项的系数为零。",
+      "title": "Hardin 的 OEIS A229683 六列双缺陷三色染色递推式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123730-4385-HardinA229683TwoDefectSixColumnRecurrence",
+  "review_scope": {
+    "boundary_cases": "Only in-bounds adjacent-row diagonals count. At n = 21 the oldest term uses index three, so the count at zero rows is unused.",
+    "correspondence": {
+      "conclusion": "The target asserts the full signed recurrence over integers with every nonzero source coefficient and its exact lag.",
+      "correspondence": "For each natural t, source n is t+21 and source n−k is t+(21−k) throughout the equality.",
+      "definitions": "Lean counts equal-colour diagonal bonds across adjacent rows, then filters the finite array space for exactly two defects and row-major canonicality.",
+      "hypotheses": "The count uses positive row lengths, six fixed columns, three allowed labels, free boundaries and earlier occurrences of smaller labels. The recurrence range is n ≥ 21.",
+      "reviewer": "site-review-GEhupBgvACbsuGqj-HF_hh6neoS_0OEYLXnHFOPi2r8",
+      "scope": "The registration covers Hardin’s empirical A229683 formula. The archive records least order, the two converses and the boundary classification separately.",
+      "source_statement": "OEIS A229683 NAME, OFFSET and FORMULA give the six-column literal canonical count and the empirical order-18 equality for n > 20."
+    },
+    "dependencies": "The target imports Mathlib and defines its literal counts. The pinned upstream count and result support the separate proof candidate.",
+    "domains": "Fin n × Fin 6 indexes the array, Fin 3 labels cells, cardinalities lie in ℕ, and the recurrence is read in ℤ.",
+    "nonvacuity": "The recurrence domain includes 21 and all later integers. The count is defined for each length and the source lists three-row examples.",
+    "preparer": "site-publication-d749503f4ede6bcc95c06a29d9a80ac4c509b3a8",
+    "reviewer": "site-review-GEhupBgvACbsuGqj-HF_hh6neoS_0OEYLXnHFOPi2r8",
+    "source_sha256": "9fa5e1863ab02447d79fb828868e759346d960a9f684fe6a43921c60298a4490",
+    "target_digest": "2b88db342f584d036dc0e99f3b55e0986069e3a95134f3d772b24b7cb5079be7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229683, FORMULA, “Empirical: a(n) = 75*a(n-1) … for n > 20.” See NAME and OFFSET for the count and index convention.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited in OEIS A229683, where the recurrence is labelled “Empirical”. The fixed TrureTuring theorem HardinA229683Strip.result proves the full recurrence for the row-major canonical counts at every index from 21 onward.",
+    "revision": "d749503f4ede6bcc95c06a29d9a80ac4c509b3a8",
+    "sha256": "9fa5e1863ab02447d79fb828868e759346d960a9f684fe6a43921c60298a4490"
+  },
+  "source_digest": "9fa5e1863ab02447d79fb828868e759346d960a9f684fe6a43921c60298a4490",
+  "sources": {
+    "README.md": {
+      "sha256": "9fa5e1863ab02447d79fb828868e759346d960a9f684fe6a43921c60298a4490"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Pairs of columns joined across two consecutive rows. -/\ndef Hardin229683.between : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.filter fun e =>\n    e.2.val = e.1.val + 1 ∨ e.1.val = e.2.val + 1\n\ndef Hardin229683.bondCount (r s : Fin 6 → Fin 3) : ℕ :=\n  (Hardin229683.between.filter fun e => r e.1 = s e.2).card\n\n/-- Count monochromatic bonds across successive pairs of rows. -/\ndef Hardin229683.tailDefects : (Fin 6 → Fin 3) → List (Fin 6 → Fin 3) → ℕ\n  | _, [] => 0\n  | r, s :: rows => Hardin229683.bondCount r s + Hardin229683.tailDefects s rows\n\ndef Hardin229683.defects : List (Fin 6 → Fin 3) → ℕ\n  | [] => 0\n  | r :: rows => Hardin229683.tailDefects r rows\n\n/-- Every smaller colour has appeared earlier in row-major order. -/\ndef Hardin229683.canonical {n : ℕ} (f : Fin n × Fin 6 → Fin 3) : Prop :=\n  let rowMajor : LinearOrder (Fin n × Fin 6) :=\n    LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective\n  ∀ p (colour : Fin 3), colour < f p →\n    ∃ q, @LT.lt _ rowMajor.toLT q p ∧ f q = colour\n\nnoncomputable def Hardin229683.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun f : Fin n × Fin 6 → Fin 3 =>\n    Hardin229683.defects (List.ofFn fun i j => f (i, j)) = 2 ∧\n      Hardin229683.canonical f).card\n\n/-- OEIS A229683 at the index t + 21. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ,\n    (Hardin229683.count (t + 21) : ℤ) =\n      75 * Hardin229683.count (t + 20)\n      - 2010 * Hardin229683.count (t + 19)\n      + 19486 * Hardin229683.count (t + 18)\n      + 60075 * Hardin229683.count (t + 17)\n      - 2206575 * Hardin229683.count (t + 16)\n      + 7404210 * Hardin229683.count (t + 15)\n      + 70536825 * Hardin229683.count (t + 14)\n      - 435322350 * Hardin229683.count (t + 13)\n      - 601275555 * Hardin229683.count (t + 12)\n      + 8082823950 * Hardin229683.count (t + 11)\n      - 6257717775 * Hardin229683.count (t + 10)\n      - 54520532190 * Hardin229683.count (t + 9)\n      + 92909172825 * Hardin229683.count (t + 8)\n      + 132368667075 * Hardin229683.count (t + 7)\n      - 366499782594 * Hardin229683.count (t + 6)\n      + 470715894135 * Hardin229683.count (t + 4)\n      - 282429536481 * Hardin229683.count (t + 3)\n",
+    "state": "preparing",
+    "target_digest": "2b88db342f584d036dc0e99f3b55e0986069e3a95134f3d772b24b7cb5079be7"
+  },
+  "target_id": "proposition"
+}
