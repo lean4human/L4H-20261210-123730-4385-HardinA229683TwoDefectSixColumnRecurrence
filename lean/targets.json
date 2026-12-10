@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123730-4385-HardinA229683TwoDefectSixColumnRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the following $n\\times 6$ arrays with entries in $\\{0,1,2\\}$. The bonds are exactly the two diagonals of every in-bounds $2\\times 2$ block. A bond is a defect when its two endpoints have the same colour. Count arrays with exactly two defective bonds, in which every colour smaller than the colour of a cell already appears at an earlier cell in row-major order.\n\nProve the recurrence recorded empirically in OEIS A229683 for every integer $n\\ge 21$.\n\n$$\n\\begin{aligned}\na(n) &= 75a(n-1) - 2010a(n-2) + 19486a(n-3) \\\\\n&\\quad {}+ 60075a(n-4) - 2206575a(n-5) + 7404210a(n-6) \\\\\n&\\quad {}+ 70536825a(n-7) - 435322350a(n-8) - 601275555a(n-9) \\\\\n&\\quad {}+ 8082823950a(n-10) - 6257717775a(n-11) - 54520532190a(n-12) \\\\\n&\\quad {}+ 92909172825a(n-13) + 132368667075a(n-14) - 366499782594a(n-15) \\\\\n&\\quad {}+ 470715894135a(n-17) - 282429536481a(n-18)\n\\end{aligned}\n$$\n\nThe coefficient at lag $16$ is zero.",
+          "title": "Hardin’s OEIS A229683 recurrence for six-column two-defect three-colourings",
+          "value": "The recurrence gives an exact way to extend the count of these six-column colourings without enumerating all arrays at each length."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为下述 $n\\times 6$ 数组的个数，数组元素取自 $\\{0,1,2\\}$。每个完全位于数组内的 $2\\times 2$ 小方块的两条对角线各为一条边。若一条边的两端同色，就称它为缺陷边。只计数恰有两条缺陷边的数组，并要求逐行从左到右读取时，比任一格颜色编号小的每种颜色均已在此前出现。\n\n证明 OEIS A229683 中以经验公式提出的下述递推式对每个整数 $n\\ge 21$ 都成立。\n\n$$\n\\begin{aligned}\na(n) &= 75a(n-1) - 2010a(n-2) + 19486a(n-3) \\\\\n&\\quad {}+ 60075a(n-4) - 2206575a(n-5) + 7404210a(n-6) \\\\\n&\\quad {}+ 70536825a(n-7) - 435322350a(n-8) - 601275555a(n-9) \\\\\n&\\quad {}+ 8082823950a(n-10) - 6257717775a(n-11) - 54520532190a(n-12) \\\\\n&\\quad {}+ 92909172825a(n-13) + 132368667075a(n-14) - 366499782594a(n-15) \\\\\n&\\quad {}+ 470715894135a(n-17) - 282429536481a(n-18)\n\\end{aligned}\n$$\n\n第 $16$ 个滞后项的系数为零。",
+          "title": "Hardin 的 OEIS A229683 六列双缺陷三色染色递推式",
+          "value": "递推式给出计算这种六列染色数的精确方法，无需在每种数组长度上重新枚举全部数组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229683, FORMULA, “Empirical: a(n) = 75*a(n-1) … for n > 20.” See NAME and OFFSET for the count and index convention.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited in OEIS A229683, where the recurrence is labelled “Empirical”. The fixed TrureTuring theorem HardinA229683Strip.result proves the full recurrence for the row-major canonical counts at every index from 21 onward.",
+        "revision": "d749503f4ede6bcc95c06a29d9a80ac4c509b3a8",
+        "sha256": "9fa5e1863ab02447d79fb828868e759346d960a9f684fe6a43921c60298a4490"
+      },
+      "state": "preparing",
+      "target_digest": "2b88db342f584d036dc0e99f3b55e0986069e3a95134f3d772b24b7cb5079be7"
+    }
+  }
 }
