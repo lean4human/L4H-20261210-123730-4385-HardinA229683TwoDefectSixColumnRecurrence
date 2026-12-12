@@ -29,14 +29,21 @@ private theorem hardinDefects_eq (rows : List (Fin 6 → Fin 3)) :
         simp [bondDefects]
       simp only [Hardin229683.defects, defects, hardinTailDefects_eq, h, Nat.zero_add]
 
+private theorem hardinCanonical_iff {n : ℕ} (f : Fin n × Fin 6 → Fin 3) :
+    Hardin229683.canonical f ↔
+      @Canonical (Fin n × Fin 6)
+        (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 f := by
+  simp only [Hardin229683.canonical, Canonical, Fin.lt_def, Fin.ext_iff] <;> grind
+
 private theorem hardinCount_eq (n : ℕ) : Hardin229683.count n = HardinA229683Strip.a n := by
   classical
   unfold Hardin229683.count HardinA229683Strip.a
   apply congrArg Finset.card
   apply Finset.ext
   intro f
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and, hardinDefects_eq,
-    Hardin229683.canonical, Canonical] <;> rfl
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  refine and_congr ?_ (hardinCanonical_iff f)
+  rw [hardinDefects_eq]
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro t
