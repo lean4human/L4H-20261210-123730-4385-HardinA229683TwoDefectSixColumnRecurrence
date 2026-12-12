@@ -24,6 +24,30 @@
           "value": "递推式给出计算这种六列染色数的精确方法，无需在每种数组长度上重新枚举全部数组。"
         }
       },
+      "review": {
+        "boundary_cases": "Only in-bounds adjacent-row diagonals count. At n = 21 the oldest term uses index three, so the count at zero rows is unused.",
+        "correspondence": {
+          "conclusion": "The target asserts the full signed recurrence over integers with every nonzero source coefficient and its exact lag.",
+          "correspondence": "For each natural t, source n is t+21 and source n−k is t+(21−k) throughout the equality.",
+          "definitions": "Lean counts equal-colour diagonal bonds across adjacent rows, then filters the finite array space for exactly two defects and row-major canonicality.",
+          "hypotheses": "The count uses positive row lengths, six fixed columns, three allowed labels, free boundaries and earlier occurrences of smaller labels. The recurrence range is n ≥ 21.",
+          "reviewer": "site-review-GEhupBgvACbsuGqj-HF_hh6neoS_0OEYLXnHFOPi2r8",
+          "scope": "The registration covers Hardin’s empirical A229683 formula. The archive records least order, the two converses and the boundary classification separately.",
+          "source_statement": "OEIS A229683 NAME, OFFSET and FORMULA give the six-column literal canonical count and the empirical order-18 equality for n > 20."
+        },
+        "dependencies": "The target imports Mathlib and defines its literal counts. The pinned upstream count and result support the separate proof candidate.",
+        "domains": "Fin n × Fin 6 indexes the array, Fin 3 labels cells, cardinalities lie in ℕ, and the recurrence is read in ℤ.",
+        "evidence": {
+          "audit_sha256": "7a7b04689eb83437e8292696ce77a40d860700da8033d14d166f6c9bb0c8e305",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bfb543764a796e63854e0a640cc45088b81c7f316259449b550998fb3cade1d5"
+        },
+        "nonvacuity": "The recurrence domain includes 21 and all later integers. The count is defined for each length and the source lists three-row examples.",
+        "preparer": "site-publication-d749503f4ede6bcc95c06a29d9a80ac4c509b3a8",
+        "reviewer": "site-review-GEhupBgvACbsuGqj-HF_hh6neoS_0OEYLXnHFOPi2r8",
+        "source_sha256": "9fa5e1863ab02447d79fb828868e759346d960a9f684fe6a43921c60298a4490",
+        "target_digest": "2b88db342f584d036dc0e99f3b55e0986069e3a95134f3d772b24b7cb5079be7"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "d749503f4ede6bcc95c06a29d9a80ac4c509b3a8",
         "sha256": "9fa5e1863ab02447d79fb828868e759346d960a9f684fe6a43921c60298a4490"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2b88db342f584d036dc0e99f3b55e0986069e3a95134f3d772b24b7cb5079be7"
     }
   }

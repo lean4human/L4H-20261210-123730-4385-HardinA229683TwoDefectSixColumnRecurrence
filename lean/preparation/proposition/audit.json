@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS begins at row count one. The Lean count has a total extension at zero rows, unused by the recurrence.",
+      "clause": "array-domain",
+      "conclusion": "Every occurrence of the sequence in the recurrence refers to the literal count of accepted arrays.",
+      "definitions": "An array is a function from Fin n × Fin 6 to Fin 3, and the count is the cardinality of a filtered finite function space.",
+      "dependencies": "Mathlib provides the finite index types, finite function enumeration, List.ofFn and Finset.card.",
+      "hypotheses": "The width six and labels zero through two are fixed by the types. The filter imposes the required colouring conditions.",
+      "nonvacuity": "For every n the finite function space includes the constant-zero array. Its filtered cardinality can validly be zero.",
+      "quantifiers": "The source defines the array count for each positive number of rows. All indices used by the recurrence are positive.",
+      "scope_and_credit": "The dimensions and allowable labels follow Hardin’s NAME entry, and the starting index follows OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each endpoint column has only one adjacent column. An array with at most one row has no cross-row pairs.",
+      "clause": "diagonal-bonds",
+      "conclusion": "Each in-bounds two-by-two block contributes one diagonal and one antidiagonal, once each.",
+      "definitions": "The two alternatives select column pairs where one column is exactly one greater than the other.",
+      "dependencies": "Finset.univ and filter enumerate the column pairs, and tailDefects traverses consecutive rows.",
+      "hypotheses": "List adjacency bounds the row pairs and Fin 6 bounds the columns, implementing free boundaries.",
+      "nonvacuity": "Width six gives five consecutive column pairs, yielding ten diagonal bonds for each consecutive row pair.",
+      "quantifiers": "For every adjacent row pair the bond definition ranges over every ordered pair of columns in Fin 6.",
+      "scope_and_credit": "The bond set is Hardin’s diagonal and antidiagonal graph with the free boundaries spelled out in the archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty row list and a one-row list both contribute zero because there is no adjacent-row pair.",
+      "clause": "defect-predicate",
+      "conclusion": "The function defects gives the total number of monochromatic diagonal and antidiagonal bonds.",
+      "definitions": "bondCount filters between by equality of endpoint colours, and tailDefects sums the cardinalities.",
+      "dependencies": "Finset.filter, Finset.card and structural recursion on the row list implement the defect total.",
+      "hypotheses": "The equality test applies to pairs already selected by between, using the two successive rows.",
+      "nonvacuity": "A pair of constant-zero rows contributes ten defects, exercising the endpoint-equality predicate.",
+      "quantifiers": "For each eligible column pair in each successive row pair the two endpoint colours are compared.",
+      "scope_and_credit": "Endpoint colour agreement is the meaning of a mistake in the defective-colouring count described by Hardin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Label zero has no smaller colour. A cell with label two requires earlier occurrences of both zero and one.",
+      "clause": "exact-budget-and-canonical",
+      "conclusion": "Accepted arrays have two monochromatic bonds and introduce used labels in increasing first-occurrence order.",
+      "definitions": "The filter conjoins the equality of the defect count to two with the finite row-major canonical predicate.",
+      "dependencies": "This filter uses the target’s defects function and the lifted finite order used by canonical.",
+      "hypotheses": "The defect budget is exact. The earlier cell can appear anywhere in the same array before the current cell.",
+      "nonvacuity": "The source lists three-row arrays as examples of the count, and its offset-one initial value is zero.",
+      "quantifiers": "For every cell and each label smaller than its label, canonical requires an earlier cell with that smaller label.",
+      "scope_and_credit": "Both conditions come from Hardin’s NAME. The later transfer matrix is part of the proof of the recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has no earlier cell. The last column of one row and first of the next have consecutive ranks.",
+      "clause": "free-boundaries-and-rank",
+      "conclusion": "The order scans each row from left to right, with each entire row preceding the next. The bond set has free boundaries.",
+      "definitions": "The order lifted along finProdFinEquiv ranks a cell (i,j) by 6i+j, as identified in the source archive.",
+      "dependencies": "The lifted linear order uses injectivity of finProdFinEquiv. The between filter and row list enforce the boundary conditions.",
+      "hypotheses": "Rows and columns begin at zero. The row list and Fin 6 restrict edges to in-bounds successors and predecessors.",
+      "nonvacuity": "The rank distinguishes all cells because division and remainder by six recover the row and column coordinates.",
+      "quantifiers": "Every bounded cell is a candidate for the row-major ordering and each earlier witness belongs to the same grid.",
+      "scope_and_credit": "The rank spells out Hardin’s row-major convention. The fixed archive records the rank and the free boundaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the source index is 21 and the oldest term has index 3, within the positive-index sequence.",
+      "clause": "indices-from-21",
+      "conclusion": "The proposition asks for the equality at every admissible index, beyond the finite table provided by OEIS.",
+      "definitions": "The index substitution sends a(n) to Hardin229683.count (t + 21) and reindexes the lagged counts.",
+      "dependencies": "The target is expressed with the literal count and an offset on the naturals. The pinned proof uses the same universal domain.",
+      "hypotheses": "The condition n > 20 for integer n is equivalent to n ≥ 21 and is encoded by the additive offset.",
+      "nonvacuity": "The domain of source indices contains 21 and is unbounded. Each admissible integer has a natural preimage t.",
+      "quantifiers": "Lean quantifies over every natural t, with the source index n equal to t + 21.",
+      "scope_and_credit": "Hardin’s FORMULA gives the empirical range. The later pinned TrureTuring result covers that same full range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The oldest argument is t + 3. The missing t + 5 term agrees with the omitted lag-16 term.",
+      "clause": "signed-order-18-recurrence",
+      "conclusion": "Every signed coefficient and the ordered lag list match OEIS FORMULA, including the nonzero negative lag-18 coefficient.",
+      "definitions": "A lag k at source index n = t + 21 has argument t + (21 − k). Lag 16 has a zero coefficient.",
+      "dependencies": "The target uses literal counts and integer arithmetic. The pinned result supplies the positive proof direction.",
+      "hypotheses": "The row counts used as arguments stay natural, while the displayed sum and subtraction take place in the integers.",
+      "nonvacuity": "Nonzero coefficients at both lags one and eighteen make this an order-18 equality at each admissible index.",
+      "quantifiers": "The recurrence equality uses the same 17 nonzero lag terms for every natural shift t.",
+      "scope_and_credit": "The recurrence is Hardin’s empirical equality. Minimal possible order is a distinct question in archive Triage item 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero count coerces to zero. Integer subtraction preserves negative intermediate values.",
+      "clause": "integer-count-coercion",
+      "conclusion": "The negative terms retain their ordinary integer signs, preserving the signed empirical recurrence.",
+      "definitions": "count returns a natural cardinality. The explicit ℤ annotation on the left fixes the equality type and right-hand arithmetic.",
+      "dependencies": "The target uses the natural-to-integer coercion and Mathlib integer arithmetic on the resulting terms.",
+      "hypotheses": "The coefficients, products, additions and subtractions in the displayed equality are interpreted in ℤ.",
+      "nonvacuity": "The coefficient of a(n−2) is negative, making the integer arithmetic meaningful for the nonnegative count sequence.",
+      "quantifiers": "Coercion affects the equality for every natural shift and the count at every lag appearing on the right.",
+      "scope_and_credit": "The integer interpretation follows the signs in Hardin’s FORMULA and agrees with the pinned upstream declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bfb543764a796e63854e0a640cc45088b81c7f316259449b550998fb3cade1d5",
+  "repository": "lean4human/L4H-20261210-123730-4385-HardinA229683TwoDefectSixColumnRecurrence",
+  "reviewer_operation": "site-review-GEhupBgvACbsuGqj-HF_hh6neoS_0OEYLXnHFOPi2r8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A229683 states one empirical recurrence. NAME fixes the six columns, three colour labels, diagonal and antidiagonal edges, exact two mistakes and canonical row-major colour introduction. OFFSET starts the sequence at one. FORMULA gives the signed equality and the full n > 20 domain. All 17 nonzero terms and the whole counting condition appear in the frozen Lean target. The separate Triage items and the later proof carry their own coordinates and attribution.",
+  "source_digest": "9fa5e1863ab02447d79fb828868e759346d960a9f684fe6a43921c60298a4490",
+  "target_id": "proposition"
+}
